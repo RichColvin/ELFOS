@@ -101,6 +101,8 @@ includeHTML();
             Teensy 3.5
             <br>
             Teensy 3.6
+            <br>
+            Teensy 4.1
             </b></font>
         </td>
         <td width="100px" align="right" style="
@@ -111,11 +113,20 @@ includeHTML();
                 border-left-width: thin; 
                 border-right-width: thin; ">
             <font color="DarkBlue" size="4"><b>
-            3.1.3
+            3.1.4
             </b></font>
         </td>
     </tr>
 </table>
+
+<h3><font color="darkblue">New in Version 3.1.4</font></h3>
+
+<ul>
+    <li><b>Teensy 4.1</b> is now supported.</li>
+    <li><b>Recip:</b> a sine wave has been added.</li>
+    <li><b>MultiSync:</b> reciprocation has been added. Setting an axis' <b>Waves</b> field to any positive number divides that axis' distance into plus and minus direction legs. Setting it to a negative number makes that axis reverse direction for each leg of the wave. At least one axis must have a positive value for reciprocation to be active, and only one positive setting is used. Setting the field to 0 makes that axis move only in the direction selected for it.</li>
+    <li><b>LoadIni:</b> the settings can be saved to a file named <b>Settings.ini</b> on the microSD card. If the card already has a Settings.ini, it is overwritten.</li>
+</ul>
 
 <p><font color="blue"><p style="margin-top: 0;">Instructions are in blue.</font>
 Commentary to help clarify the instructions is in black.
@@ -138,6 +149,7 @@ Commentary to help clarify the instructions is in black.
 <table border=1 align="right" style="border-collapse: collapse; ">
     <col width="75px">
     <col width="75px">
+    <col width="200px">
     <col width="200px">
     <col width="200px">
     <tr bgcolor="DarkBlue" valign="bottom">
@@ -206,6 +218,18 @@ Commentary to help clarify the instructions is in black.
             3.1.3
             </b></font>
         </td>
+        <td align="center" style="
+                border-style: solid; 
+                border-color: white; 
+                border-top-width: medium; 
+                border-bottom-width: medium; 
+                border-left-width: medium; 
+                border-right-color: black; 
+                border-right-width: medium; ">
+            <font color="White" size="4"><b>
+            3.1.4
+            </b></font>
+        </td>
     </tr>
 
     <tr>
@@ -238,6 +262,16 @@ Commentary to help clarify the instructions is in black.
                 border-left-width: medium; 
                 border-right-width: medium; ">
             <font color="DarkBlue" size="3"><a href="Upgrade/V30/Teensy/3.2/5Rose_v305_t32.hex" download>5Rose_v305_t32.hex</a></font>
+        </td>
+        <td valign="middle" align="center" valign="top" bgcolor="#d8ecff" rowspan=2 style="
+                border-style: solid; 
+                border-color: black; 
+                border-top-color: white; 
+                border-top-width: thick; 
+                border-bottom-width: thick; 
+                border-left-width: medium; 
+                border-right-width: medium; ">
+            <font color="Gray" size="3"><i>N/A</i></font>
         </td>
         <td valign="middle" align="center" valign="top" bgcolor="#d8ecff" rowspan=2 style="
                 border-style: solid; 
@@ -299,6 +333,15 @@ Commentary to help clarify the instructions is in black.
                 border-right-width: medium; ">
             <font color="DarkBlue" size="3"><a href="Upgrade/V31/Teensy/3.5/5Rose_313c_t35.hex" download>5Rose_313c_t35.hex</a></font>
         </td>
+        <td align="center" rowspan=2 style="
+                border-style: solid; 
+                border-color: black; 
+                border-top-width: thick; 
+                border-bottom-width: thick; 
+                border-left-width: medium; 
+                border-right-width: medium; ">
+            <font color="DarkBlue" size="3"><a href="Upgrade/V314/Teensy/3.5/5Rose_314_t35.hex" download>5Rose_314_t35.hex</a></font>
+        </td>
     </tr>
     <tr>
         <td align="center" style="
@@ -348,6 +391,15 @@ Commentary to help clarify the instructions is in black.
                 border-left-width: medium; 
                 border-right-width: medium; ">
                 <font color="DarkBlue" size="3"><a href="Upgrade/V31/Teensy/3.6/5Rose_313c_t36.hex" download>5Rose_313c_t36.hex</a></font>
+        </td>
+        <td align="center" bgcolor="#d8ecff" rowspan=2 style="
+                border-style: solid; 
+                border-color: black; 
+                border-top-width: thick; 
+                border-bottom-width: thick; 
+                border-left-width: medium; 
+                border-right-width: medium; ">
+                <font color="DarkBlue" size="3"><a href="Upgrade/V314/Teensy/3.6/5Rose_314_t36.hex" download>5Rose_314_t36.hex</a></font>
         </td>
     </tr>
     <tr>
@@ -399,6 +451,15 @@ Commentary to help clarify the instructions is in black.
                 border-right-width: medium; ">
             <font color="Gray" size="3"><i>N/A</i></font>
         </td>
+        <td align="center" rowspan=2 style="
+                border-style: solid; 
+                border-color: black; 
+                border-top-width: thick; 
+                border-bottom-width: thick; 
+                border-left-width: medium; 
+                border-right-width: medium; ">
+            <font color="DarkBlue" size="3"><a href="Upgrade/V314/Teensy/4.1/5Rose_314_t41.hex" download>5Rose_314_t41.hex</a></font>
+        </td>
     </tr>
     <tr>
         <td align="center" style="
@@ -413,9 +474,9 @@ Commentary to help clarify the instructions is in black.
     </tr>
 </table>
 
-<p><font color="blue">Download <b>5Rose_v305_t</b>xx<b>.hex</b> to your computer.</font>
+<p><font color="blue">Download the <b>.hex</b> file for your Teensy to your computer</font> - <b>5Rose_314_t</b>xx<b>.hex</b> for a Teensy 3.5, 3.6 or 4.1, or <b>5Rose_v305_t32.hex</b> for a Teensy 3.2.
             
-<p><mark style="background-color:Yellow;">To save the file, click on the file's name on the right side of the screen (e.g., &quot;5Rose_v305_t35.hex&quot;).</mark>
+<p><mark style="background-color:Yellow;">To save the file, click on the file's name on the right side of the screen (e.g., &quot;5Rose_314_t35.hex&quot;).</mark>
 
 <!-- ################################################### -->
 <!-- Step 2                                              -->
@@ -429,6 +490,7 @@ Commentary to help clarify the instructions is in black.
 <table border=1 align="right" style="border-collapse: collapse; ">
     <col width="175px">
     <col width="75px">
+    <col width="175px">
     <col width="175px">
     <col width="175px">
 
@@ -498,6 +560,18 @@ Commentary to help clarify the instructions is in black.
             3.1.3
             </b></font>
         </td>
+        <td align="center" style="
+                border-style: solid; 
+                border-color: white; 
+                border-top-width: medium; 
+                border-bottom-width: medium; 
+                border-left-width: medium; 
+                border-right-color: black; 
+                border-right-width: medium; ">
+            <font color="White" size="4"><b>
+            3.1.4
+            </b></font>
+        </td>
     </tr>
 
     <tr>
@@ -527,6 +601,15 @@ Commentary to help clarify the instructions is in black.
                 border-left-width: medium; 
                 border-right-width: medium; ">
             <font color="DarkBlue" size="3"><a href="Upgrade/V30/Nextion/43e/RE305_43e.tft" download>RE305_43e.tft</a></font>
+        </td>
+        <td valign="middle" align="center" valign="top" bgcolor="#d8ecff" rowspan=2 style="
+                border-style: solid; 
+                border-color: black; 
+                border-top-width: medium; 
+                border-bottom-width: medium; 
+                border-left-width: medium; 
+                border-right-width: medium; ">
+            <font color="Gray" size="3"><i>N/A</i></font>
         </td>
         <td valign="middle" align="center" valign="top" bgcolor="#d8ecff" rowspan=2 style="
                 border-style: solid; 
@@ -579,6 +662,15 @@ Commentary to help clarify the instructions is in black.
                 border-left-width: medium; 
                 border-right-width: medium; ">
             <font color="DarkBlue" size="3"><a href="Upgrade/V30/Nextion/43e/RE305_43e_32.tft" download>RE305_43e_32.tft</a></font>
+        </td>
+        <td valign="middle" align="center" valign="top" bgcolor="#d8ecff" rowspan=2 style="
+                border-style: solid; 
+                border-color: black; 
+                border-top-width: medium; 
+                border-bottom-width: medium; 
+                border-left-width: medium; 
+                border-right-width: medium; ">
+            <font color="Gray" size="3"><i>N/A</i></font>
         </td>
         <td valign="middle" align="center" valign="top" bgcolor="#d8ecff" rowspan=2 style="
                 border-style: solid; 
@@ -642,6 +734,15 @@ Commentary to help clarify the instructions is in black.
                 border-right-width: medium; ">
             <font color="Gray" size="3"><i>N/A</i></font>
         </td>
+        <td valign="middle" align="center" valign="top" style="
+                border-style: solid; 
+                border-color: black; 
+                border-top-width: thick; 
+                border-bottom-width: thin; 
+                border-left-width: medium; 
+                border-right-width: medium; ">
+            <font color="Gray" size="3"><i>N/A</i></font>
+        </td>
     </tr>
     <tr>
         <td align="center" style="
@@ -671,6 +772,15 @@ Commentary to help clarify the instructions is in black.
                 border-right-width: medium; ">
             <font color="DarkBlue" size="3"><a href="Upgrade/V31/Nextion/50i/RE313b_5i.tft" download>RE313b_5i.tft</a></font>
         </td>
+        <td valign="middle" align="center" valign="top" style="
+                border-style: solid; 
+                border-color: black; 
+                border-top-width: thin; 
+                border-bottom-width: thick; 
+                border-left-width: medium; 
+                border-right-width: medium; ">
+            <font color="DarkBlue" size="3"><a href="Upgrade/V314/Nextion/50i/RE314_5i.tft" download>RE314_5i.tft</a></font>
+        </td>
     </tr>
 
     <!-- *********************************** -->
@@ -694,6 +804,15 @@ Commentary to help clarify the instructions is in black.
                 border-left-width: medium; 
                 border-right-width: medium; ">
             <font color="DarkBlue" size="4">4 Axis</font>
+        </td>
+        <td valign="middle" align="center" valign="top" bgcolor="#d8ecff" style="
+                border-style: solid; 
+                border-color: black; 
+                border-top-width: thick; 
+                border-bottom-width: thin; 
+                border-left-width: medium; 
+                border-right-width: medium; ">
+            <font color="Gray" size="3"><i>N/A</i></font>
         </td>
         <td valign="middle" align="center" valign="top" bgcolor="#d8ecff" style="
                 border-style: solid; 
@@ -742,6 +861,15 @@ Commentary to help clarify the instructions is in black.
                 border-right-width: medium; ">
             <font color="DarkBlue" size="3"><a href="Upgrade/V31/Nextion/70i/RE313c_7i.tft" download>RE313c_7i.tft</a></font>
         </td>
+        <td valign="middle" align="center" valign="top" bgcolor="#d8ecff" style="
+                border-style: solid; 
+                border-color: black; 
+                border-top-width: thin; 
+                border-bottom-width: medium; 
+                border-left-width: medium; 
+                border-right-width: medium; ">
+            <font color="DarkBlue" size="3"><a href="Upgrade/V314/Nextion/70i/RE314_7i.tft" download>RE314_7i.tft</a></font>
+        </td>
     </tr>
                 
     <tr>
@@ -764,6 +892,15 @@ Commentary to help clarify the instructions is in black.
                 border-left-width: medium; 
                 border-right-width: medium; ">
             <font color="DarkBlue" size="4">4 Axis</font>
+        </td>
+        <td valign="middle" align="center" valign="top" bgcolor="#d8ecff" style="
+                border-style: solid; 
+                border-color: black; 
+                border-top-width: medium; 
+                border-bottom-width: thin; 
+                border-left-width: medium; 
+                border-right-width: medium; ">
+            <font color="Gray" size="3"><i>N/A</i></font>
         </td>
         <td valign="middle" align="center" valign="top" bgcolor="#d8ecff" style="
                 border-style: solid; 
@@ -812,6 +949,15 @@ Commentary to help clarify the instructions is in black.
                 border-right-width: medium; ">
             <font color="Gray" size="3"><i>N/A</i></font>
         </td>
+        <td valign="middle" align="center" valign="top" bgcolor="#d8ecff" style="
+                border-style: solid; 
+                border-color: black; 
+                border-top-width: thin; 
+                border-bottom-width: thick; 
+                border-left-width: medium; 
+                border-right-width: medium; ">
+            <font color="Gray" size="3"><i>N/A</i></font>
+        </td>
     </tr>
 </table>
 
@@ -824,9 +970,10 @@ Commentary to help clarify the instructions is in black.
 <tr><td>
 
 <hr class="style2">
-<h2><font color="DarkBlue">Step 3 - Get a copy of the RE30.ini settings file</h2>
+<h2><font color="DarkBlue">Step 3 - Get a copy of the .ini settings file</h2>
 
 <table border=1 align="right" style="border-collapse: collapse; ">
+    <col width="200px">
     <col width="200px">
     <col width="200px">
     <tr bgcolor="DarkBlue" valign="bottom">
@@ -870,6 +1017,19 @@ Commentary to help clarify the instructions is in black.
             3.1.3
             </b></font>
         </td>
+        <td align="center" style="
+                border-style: solid; 
+                border-color: black; 
+                border-top-color: white; 
+                border-top-width: medium; 
+                border-bottom-width: medium; 
+                border-left-color: white; 
+                border-left-width: medium; 
+                border-right-width: medium; ">
+            <font color="White" size="4"><b>
+            3.1.4
+            </b></font>
+        </td>
     </tr>
 
     <tr>
@@ -891,12 +1051,21 @@ Commentary to help clarify the instructions is in black.
                 border-right-width: medium; ">
             <font color="DarkBlue" size="3"><a href="Upgrade/V31/Teensy/RE313.ini" download>RE313.ini</a></font>
         </td>
+        <td valign="middle" align="center" valign="top" bgcolor="#d8ecff" style="
+                border-style: solid; 
+                border-color: black; 
+                border-top-width: medium; 
+                border-bottom-width: medium; 
+                border-left-width: medium; 
+                border-right-width: medium; ">
+            <font color="DarkBlue" size="3"><a href="Upgrade/V314/Teensy/RE314.ini" download>RE314.ini</a></font>
+        </td>
     </tr>
 </table>
 
-<p><font color="blue">Download <b>RE30.ini</b>, and put it in the root of a microSD card.</font>This can be the same microSD card as in step #2.  <a href="iniFile.html">Details about the RE30.ini</a> are available by clicking the web link at the start of this sentence.
+<p><font color="blue">Download the <b>.ini</b> file for your version (<b>RE314.ini</b> for 3.1.4), and put it in the root of a microSD card.</font>This can be the same microSD card as in step #2.  <a href="iniFile.html">Details about the .ini file</a> are available by clicking the web link at the start of this sentence.
 
-<p><mark style="background-color:Yellow;">The RE30.ini file is updated with each version.  Get a copy of the new one if upgrading to a new version.</mark>
+<p><mark style="background-color:Yellow;">The .ini file is updated with each version.  Get a copy of the new one if upgrading to a new version.</mark>
         
 <!-- ################################################### -->
 <!-- Step 4                                              -->
@@ -1116,7 +1285,7 @@ Updated Successed!
     <a href="Upgrade/Teensy35-3.jpg" target="_new"><img src="Upgrade/Teensy35-3.jpg" width="100%" /></a>
 </div>
 
-<p><font color="blue">Secure the microSD card which has the RE30.ini settings file (from step 3). Put this microSD card into the Teensy's microSD card slot.</font>.
+<p><font color="blue">Secure the microSD card which has the .ini settings file (from step 3). Put this microSD card into the Teensy's microSD card slot.</font>.
             
 <p><font color="DarkRed"><u><b>Using a Teensy 3.2?</u></b></font>. If you are using a Teensy 3.2, the microSD card will have to be inserted into a microSD card adapter.
 
@@ -1141,7 +1310,7 @@ Updated Successed!
 
 <p>&nbsp;
 
-<p><a href="iniFile.html">Details about the RE30.ini</a> are available by clicking the web link at the start of this sentence.
+<p><a href="iniFile.html">Details about the .ini file</a> are available by clicking the web link at the start of this sentence.
 
 <!-- ################################################### -->
 <!-- Step 7                                              -->
