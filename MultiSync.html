@@ -298,16 +298,14 @@ includeHTML();
                 <b>Waves</b>
             </td>
             <td>
-                <p style="margin-top: 0px;">This works like on the <a href="Rec-Axial.html">Recip</a>rocation function, only it can be applied to multiple axes.  Any value sets the number of individual waves to be imparted onto the design.
-
-                <p style="margin-bottom: 0px;">For any given axis, setting this value to:                
+                <p style="margin-top: 0px;">New in version 3.1.4: the selected axes can reciprocate, much like the <a href="Rec-Axial.html">Recip</a>rocation function, only applied to several axes at once.  The value sets the number of waves imparted onto the design.
+                <p style="margin-bottom: 0px;">For any given axis, setting this value to:
                     <ul style="margin-top: 0px;">
-                        <li>A positive number will cause that axis to reciprocate.</li>
-                        <li>A negative number will cause that axis to reciprocate in the opposite direction of the controlling positive number axis.</li>
-                        <li>Zero (0) means that axis will not reciprocate.</li>
+                        <li>A positive number divides that axis' <b>Target</b> distance into legs that go alternately in the plus and minus directions.</li>
+                        <li>A negative number makes that axis reverse direction for each leg of the wave, so it moves opposite to the axis with the positive number.</li>
+                        <li>Zero (0) means that axis does not reciprocate; it moves only in the direction selected for it.</li>
                     </ul>
-                
-                <p style="margin-bottom: 0px;">If multiple axes have a non-zero value set, then the largest positive number controls how many waves get imparted onto the design.
+                <p style="margin-bottom: 0px;">At least one axis must have a positive number for reciprocation to happen.  Only one positive number is used: if several axes have one, the largest controls how many waves are imparted onto the design.
             </td>
         </tr>
 
