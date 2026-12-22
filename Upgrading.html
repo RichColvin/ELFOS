@@ -926,14 +926,14 @@ Commentary to help clarify the instructions is in black.
     <a href="Upgrade/Teensy35-1.jpg" target="_new"><img src="Upgrade/Teensy35-1.jpg" width="100%" /></a>
 </div>
 
-<font color="blue">Connect the computer to the Teensy.</font>
+<p><font color="blue">Connect the computer to the Teensy.</font>
     <ul>
-        <li>The cable end connected to the Teensy uses a MicroUSB connector.</li>
-        <li>The Teensy's jack is noted in the picture to the right.</li>
+        <li>The cable end connected to the Teensy uses a MicroUSB connector to plug into the jack noted in the picture to the right.</li>
         <li>There is no need to remove the Teensy from the PCB to perform this step.</li>
+        <li>The ELFOS system should not be powered on when this is being done.</li>
     </ul>
 
-<p><mark style="background-color:#d4efdf;"><b>Be sure you have a good MicroUSB cable.</b>  Some are only used for charging a device (and they are usually longer).  These will often not work.</mark>
+<p><mark style="background-color:#d4efdf;"><b>Be sure you have a good MicroUSB cable.</b>  Some are only used for charging a device (and they are usually longer).  These usually do not also handle communications, and will thusly not work.</mark>
 
 <!-- *************************************************** -->
 <!-- Step 4b                                             -->
@@ -944,36 +944,59 @@ Commentary to help clarify the instructions is in black.
 <hr class="style1">
 <h3><font color="DarkBlue">Step 4b - Start the Teensy Loader</h3>
 
-<font color="blue">On the Computer, start the <b>Teensy Loader</b>.</font>
+<p><font color="blue">On the Computer, start the <b>Teensy Loader</b>.</font>
 
-<table align="right" width="400px">
+<table align="right" width="170px">
     <tr valign="bottom">
-        <td align="center" width="50%">
-            <img src="Images/Teensy2.png" width="100%" />
-        </td>
-        <td>
-            &nbsp;
-        </td>
         <td align="center" width="50%">
             <img src="Images/Teensy1.png" width="100%"/>
         </td>
     </tr>
     <tr valign="top">
         <td align="center">
-            <p style="margin-top: 0; margin-bottom: 0;">Teensy Loader on macOS
-        </td>
-        <td>
-            &nbsp;
-        </td>
-        <td align="center">
             <p style="margin-top: 0; margin-bottom: 0;">Teensy Loader on Linux and Windows
         </td>
     </tr>
 </table>
 
-<p>&nbsp;
-
+<hr class="style2">
 <p>If you do not have the <b>Teensy Loader</b> installed on your computer, you can get it from <a href="https://www.pjrc.com/teensy/loader.html" target="_new">https://www.pjrc.com/teensy/loader.html</a>.
+
+<!-- *************************************************** -->
+<!-- Step 4b - macOS                                     -->
+<!-- *************************************************** -->
+<hr class="style3">
+<h4><font color="DarkBlue">Notes about Using the Teensy Loader on macOS</h4>
+
+<p>The Teensy Loader will only run on Intel CPUs.  If you have a newer Mac which uses an Apple chip (e.g., M4), it will not run.
+
+<!-- *************************************************** -->
+<!-- Step 4b - Linux                                     -->
+<!-- *************************************************** -->
+<hr class="style3">
+<h4><font color="DarkBlue">Notes about Using the Teensy Loader on Linux</h4>
+
+<p>Ubuntu and other modern Linux distibutions use <a href="https://en.wikipedia.org/wiki/Udev">udev</a> to manage device files when USB devices are added and removed. By default, udev will create a device with read-only permission which will not allow to you download code. 
+
+<p>Download the <b>Linux udev rules</b> file (00-teensy.rules) from PJRC also.  You can get it from <a href="https://www.pjrc.com/teensy/loader.html" target="_new">https://www.pjrc.com/teensy/loader.html</a>.  It is the last item on the list.
+
+<p> Please adjust the commands below as necessary based on the directory to which you downloaded the files.
+
+<p>Here is the command you need to execute in a terminal session to make the teensy loader an executable program.
+
+<table border="0" style="width: calc(100% - 40px); margin-left: 20px;"><tr><td style="width: 100%; background-color: #FFEE9C; font-family: 'Courier New', Courier, monospace; color: black; padding-left: 5px; padding-right: 5px;" valign="top">
+<p style="margin-bottom=0px;">cd ~/Downloads</p>
+<p style="margin-top=0px;">sudo chmod 755 teensy</p>
+</td></tr></table>
+
+<p>Next, you must place the udev rules file into the directory, <b>/etc/udev/rules.d/</b>.  If you do not put this file there, the Teensy will not show as connected as noted in the next step.
+
+<p>Here are sample commands for use in a terminal session.
+
+<table border="0" style="width: calc(100% - 40px); margin-left: 20px;"><tr><td style="width: 100%; background-color: #FFEE9C; font-family: 'Courier New', Courier, monospace; color: black; padding-left: 5px; padding-right: 5px;" valign="top">
+<p style="margin-bottom=0px;">cd ~/Downloads</p>
+<p style="margin-top: 0px;">sudo cp 00-teensy.rules /etc/udev/rules.d/</p>
+</td></tr></table>
 
 <!-- *************************************************** -->
 <!-- Step 4c                                             -->
@@ -994,13 +1017,11 @@ Commentary to help clarify the instructions is in black.
         <li>the picture of the Teensy is no longer grayed out.</li>
     </ul>
                 
-<p>As noted in step 4a above, if your USB cable is bad, the Teensy will not connect.
-
-<p>&nbsp;
-<p>The default CPU selected will not handle the whole 5Rose_x.hex file, so if you try to open it, you will get the message on the bottom of the screen (where this picture shows &quot;No file specified&quot;):
-            
-<p><center><b>5Rose_</b>x<b>.hex (too large!)</b></center>
-            
+<h4><font color="DarkBlue">Troubleshooting</h4>
+	<ol>
+		<li>As noted in step 4a above, if your USB cable is bad or not usable for communications, the Teensy will not connect.</li>
+		<li>As noted in step 4b above, if you did not put <b>00-teensy.rules</b> into <b>/etc/udev/rules.d/</b>, this will not work.</li>
+  	</ol>
 <!-- *************************************************** -->
 <!-- Step 4d                                             -->
 <!-- *************************************************** -->
@@ -1008,14 +1029,21 @@ Commentary to help clarify the instructions is in black.
 <tr><td>
 
 <hr class="style1">
-<h3><font color="DarkBlue">Step 4d - Get the Teensy loader to recognize which Teensy you are using</h3>
+<h3><font color="DarkBlue">Step 4d - Get the Teensy Loader to recognize which Teensy you are using</h3>
 
 <div style="float: right; width: 350px; margin: 5px 5px 5px 5px; padding: 5px; border: 1px solid DarkGray; text-align: center; background-color:White">
     <img src="Upgrade/Teensy35-2.jpeg" width="100%" />
 </div>
 
-<p><font color="blue">Press the white button on the Teensy to get the Teensy loader to recognize which CPU you are using.
-            
+<p><font color="blue">Press the white button on the Teensy to get the Teensy Loader to recognize which CPU you are using.</font></p>
+
+                
+<h4><font color="DarkBlue">Verifying Your Teensy Model</h4>
+<p>In the Teensy Loader, you can click <b>Help</b>, and then <b>Verbose Info</b>.   A new window will popup, and should show a message (among the other messages) which is on the order of,
+	<p style="margin-left: 30px;"><i>Board is:  Teensy 4.1</i></li>
+
+<p>The Teensy model shown must match the 5Rose_x.hex file you downloaded.
+
 <!-- *************************************************** -->
 <!-- Step 4e                                             -->
 <!-- *************************************************** -->
@@ -1029,10 +1057,21 @@ Commentary to help clarify the instructions is in black.
     <img src="Images/Teensy2a.png" width="100%" />
 </div>
 
-<p>Back on the Computer, using the file button <b>Teensy Loader</b> (circled in red in the picture to the right), <font color="blue">open 5Rose_x.hex</font>.
+<p>Back on the Computer, using the file button on the <b>Teensy Loader</b> (circled in red in the picture to the right), <font color="blue">open 5Rose_x.hex</font>.
 
-<p>Once this is loaded, the bottom message will change to reflect the file size. 
+<p>Once this is loaded, the bottom message will change to reflect the file size.
 
+<h4><font color="DarkBlue">Troubleshooting</h4>
+	<ol>
+		<li>
+
+<p>The default CPU selected when the Teensy Loader opens will not handle the whole 5Rose_x.hex file, so if you try to open the .hex file without doing this step, you will get the message on the bottom of the screen (where this picture shows &quot;No file specified&quot;):
+            
+<p><center><b>5Rose_</b>x<b>.hex (too large!)</b></center>
+
+<p>You need to complete step 4d, and possibly 4c.</li>
+	</ol>
+            
 <!-- *************************************************** -->
 <!-- Step 4f                                             -->
 <!-- *************************************************** -->
@@ -1040,13 +1079,13 @@ Commentary to help clarify the instructions is in black.
 <tr><td>
 
 <hr class="style1">
-<h3><font color="DarkBlue">Step 4f - Download the 5Rose_x.hex file</h3>
+<h3><font color="DarkBlue">Step 4f - Download the 5Rose_x.hex file into the Teensy</h3>
 
 <div style="float: right; width: 200px; margin: 5px 5px 5px 5px; padding: 5px; border: 1px solid DarkGray; text-align: center;">
     <img src="Images/Teensy2b.png" width="100%" />
 </div>
 
-<font color="blue">Select the download button (circled in red in the picture to the right) on the Teensy loader program to load the program file onto the Teensy.</font>
+<p><font color="blue">Select the download button (circled in red in the picture to the right) on the Teensy Loader program to load the program file onto the Teensy.</font>
 
 <!-- *************************************************** -->
 <!-- Step 4g                                             -->
@@ -1061,11 +1100,11 @@ Commentary to help clarify the instructions is in black.
     <img src="Images/Teensy2c.png" width="100%" />
 </div>
 
-<font color="blue">Select the reboot button (circled in red in the picture to the right) on the Teensy loader program to restart the Teensy.
+<p><font color="blue">Select the reboot button (circled in red in the picture to the right) on the Teensy Loader program to restart the Teensy.
             
 <p>Verify that it was successfully rebooted.</font>
             
-If not, repeat the steps above (and if that does not work, your Teensy may be damaged and needing to be replaced).
+If not, repeat the steps above (and if that does not work, your Teensy may be damaged and will need to be replaced).
 
 <p><font color="blue">Disconnect the computer from the Teensy.</font>
 
@@ -1077,14 +1116,13 @@ If not, repeat the steps above (and if that does not work, your Teensy may be da
 
 <hr class="style2">
 <h2><font color="DarkBlue">Step 5 - Upgrade the Nextion Display</h2>
-Step 4a - Connect the computer to the Teensy
 <div style="float: right; width: 350px; margin: 5px 5px 5px 5px; padding: 5px; border: 1px solid DarkGray; text-align: center; background-color:White">
     <a href="Upgrade/Nextion.png" target="_new"><img src="Upgrade/Nextion.png" width="100%" /></a>
 </div>
 
 <p><font color="blue">Secure the microSD card which has the Nextion configuration file (from step 2).  Put this microSD card into the Nextion's microSD card slot. 
 
-<p>Reboot the controls system again.</font>
+<p>Power the ELFOS system on.</font>
 
 <p>If this works as expected, the Nextion display will read (upside down, by the way) 
 
@@ -1096,7 +1134,7 @@ Updated Successed!
 
 <p>(guess that is a bad translation from Chinese).
 
-<p>After that message appears, <font color="blue">remove the microSD card from the Nextion, and reboot the controls system again.</font>
+<p>After that message appears, <font color="blue">remove the microSD card from the Nextion, and power the ELFOS system off, wait about a minute, and then power it back on.</font>
 
 <p><font color="DarkRed"><u><b>Error for too many .tft files?</u></b></font>When you delete the old .ini file from many computers, it gets renamed in a way that you can not see it.  For example, on some systems
 
